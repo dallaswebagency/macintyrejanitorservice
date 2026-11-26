@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janitor Cleaning Service | Sherwood Park | MacIntyre Janitor Service</title>
+<meta name="description" content="MacIntyre Janitor Service is a well-established commercial cleaning maintenance business that has been serving Sherwood Park, Edmonton and surrounding areas since 1964. Get your free cleaning quote today.">
+<link rel="icon" href="images/logo-macintyre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1E1B58;
+  --indigo-2:#2A2672;
+  --blue:#1A74BA;
+  --sun:#FCCF5D;
+  --mist:#EAF2F9;
+  --paper:#FFFFFF;
+  --muted:#4B5079;
+  --line:#CFDCEB;
+  --serif:"Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans:"Albert Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--indigo);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.02;margin:0;letter-spacing:-.01em}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--indigo);color:#DCE6F5;font-size:.875rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+.topbar a{text-decoration:none;color:#fff}
+.topbar a:hover{color:var(--sun)}
+.topbar .contacts{display:flex;gap:1.4rem;flex-wrap:wrap}
+.topbar svg{width:15px;height:15px;vertical-align:-2px;margin-right:.4rem;fill:var(--sun)}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#fff}
+header.site{top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.6rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand img{height:62px;width:auto}
+.brand span{font-family:var(--serif);font-size:1.05rem;line-height:1.1;color:var(--muted);font-style:italic;font-weight:600;border-left:2px solid var(--sun);padding-left:.75rem}
+.menu{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-weight:500;font-size:.98rem}
+.menu a{text-decoration:none;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.menu a:hover::after,.menu a[aria-current]::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;border-radius:999px;padding:.85rem 1.5rem;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-sun{background:var(--sun);color:var(--indigo)}
+.btn-sun:hover{background:#ffd978;transform:translateY(-2px)}
+.btn-ink{background:var(--indigo);color:#fff}
+.btn-ink:hover{background:var(--blue)}
+.btn-line{border-color:var(--indigo);color:var(--indigo);background:transparent}
+.btn-line:hover{background:var(--indigo);color:#fff}
+.burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.burger span{display:block;width:26px;height:2px;background:var(--indigo);margin:6px 0;transition:transform .25s,opacity .25s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,var(--mist) 0%,#fff 88%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:3.5rem;align-items:center;padding:4.5rem 0 5.5rem}
+.since{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.35rem;color:var(--blue);margin-bottom:1.1rem}
+.since img{height:26px}
+.hero h1{font-size:clamp(2.9rem,6.2vw,5.6rem);color:var(--indigo)}
+.hero h1 .swash{display:block;font-style:italic;font-weight:600;color:var(--blue)}
+.hero p.lead{max-width:34rem;font-size:1.15rem;color:var(--muted);margin:1.6rem 0 2.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
+
+.arch-zone{position:relative;justify-self:center;width:min(100%,470px)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:240px 240px 26px 26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,27,88,.55);border:10px solid #fff;background:var(--indigo)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.grime{position:absolute;inset:0;background:
+  radial-gradient(circle at 20% 30%,rgba(120,110,90,.55) 0 8%,transparent 9%),
+  radial-gradient(circle at 70% 62%,rgba(110,100,80,.5) 0 10%,transparent 11%),
+  radial-gradient(circle at 42% 80%,rgba(130,118,95,.45) 0 6%,transparent 7%),
+  linear-gradient(160deg,rgba(150,140,120,.72),rgba(95,90,80,.78));
+  backdrop-filter:blur(6px) grayscale(1);-webkit-backdrop-filter:blur(6px) grayscale(1);
+  clip-path:inset(0 0 0 0);animation:wipe 2.1s cubic-bezier(.65,.05,.3,1) .5s forwards}
+.squeegee{position:absolute;top:-4%;bottom:-4%;left:0;width:34px;z-index:3;transform:translateX(-40px);animation:sweep 2.1s cubic-bezier(.65,.05,.3,1) .5s forwards;pointer-events:none}
+.squeegee::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:10px;border-radius:6px;background:linear-gradient(90deg,#141245,var(--indigo-2));box-shadow:4px 0 14px rgba(0,0,0,.25)}
+.squeegee::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:6px;border-radius:4px;background:var(--sun)}
+@keyframes wipe{to{clip-path:inset(0 0 0 100%)}}
+@keyframes sweep{0%{transform:translateX(-40px);opacity:1}92%{opacity:1}100%{transform:translateX(min(470px,88vw));opacity:0}}
+.sparkle{position:absolute;width:26px;height:26px;fill:var(--indigo);opacity:0;transform:scale(.2) rotate(-30deg);animation:pop .7s ease forwards,twinkle 3.2s ease-in-out infinite}
+.sparkle.b{fill:var(--blue)}
+.sparkle.s{fill:var(--sun)}
+@keyframes pop{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes twinkle{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px rgba(26,116,186,.6))}}
+.sticker{position:absolute;left:-46px;bottom:38px;width:128px;z-index:4;filter:drop-shadow(0 10px 16px rgba(30,27,88,.3));animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-8px)}}
+.phone-card{position:absolute;right:-22px;bottom:-26px;z-index:4;background:var(--indigo);color:#fff;border-radius:18px;padding:1rem 1.25rem;text-decoration:none;box-shadow:0 18px 30px -12px rgba(30,27,88,.6)}
+.phone-card small{display:block;color:#BFD3EE;font-size:.82rem}
+.phone-card strong{font-size:1.3rem;letter-spacing:.01em}
+.phone-card:hover{background:var(--blue)}
+
+/* ---------- yellow promise band ---------- */
+.promise{background:var(--sun);position:relative}
+.promise .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem;flex-wrap:wrap;padding:1.35rem 0}
+.promise ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:0;padding:0;font-weight:600}
+.promise li{display:flex;align-items:center;gap:.5rem}
+.promise li svg{width:16px;height:16px;fill:var(--indigo)}
+.promise img{height:34px;mix-blend-mode:multiply}
+
+/* ---------- services ---------- */
+.services{padding:6.5rem 0 5rem;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2.5rem,5vw,4.2rem)}
+.sec-head p{color:var(--muted);max-width:32rem;margin:0;justify-self:end}
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 2rem;padding-top:30px}
+.rail::before{content:"";position:absolute;left:-1rem;right:-1rem;top:0;height:10px;border-radius:6px;background:linear-gradient(180deg,#C8D3E3,#9FB0C8);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.rail.second{margin-top:4.2rem}
+.tag{position:relative;transform-origin:50% -30px;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tag::before{content:"";position:absolute;left:50%;top:-32px;width:3px;height:36px;background:#8E9DB4;transform:translateX(-50%);border-radius:2px}
+.tag:hover,.tag:focus-within{animation:swing 1.1s ease}
+@keyframes swing{0%{transform:rotate(var(--r,0deg))}25%{transform:rotate(5deg)}50%{transform:rotate(-3.5deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(var(--r,0deg))}}
+.tag-card{position:relative;background:#fff;border:2px solid var(--indigo);border-radius:22px 22px 34px 34px;padding:2.3rem 1.6rem 1.6rem;display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:center;min-height:180px}
+.tag-card::before{content:"";position:absolute;left:50%;top:12px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--indigo);transform:translateX(-50%)}
+.tag.sun .tag-card{background:var(--sun)}
+.tag.blue .tag-card{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.tag.blue .tag-card::before{border-color:var(--sun);background:var(--indigo)}
+.tag.blue .icon-disc{background:#fff}
+.icon-disc{width:96px;height:96px;border-radius:50%;background:var(--mist);display:grid;place-items:center;overflow:hidden}
+.icon-disc img{max-width:70%;max-height:70%}
+.tag.sun .icon-disc{background:#fff}
+.tag h3{font-size:1.75rem;margin-bottom:.45rem}
+.tag a.more{font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
+.tag.blue a.more{border-color:var(--sun)}
+.tag a.more:hover{color:var(--blue)}
+.tag.blue a.more:hover{color:var(--sun)}
+
+/* ---------- about ---------- */
+.about{background:var(--mist);padding:6.5rem 0;position:relative;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:4.5rem;align-items:center}
+.photo-stack{position:relative}
+.photo-stack .back{position:absolute;inset:28px -28px -28px 28px;background:var(--blue);border-radius:28px}
+.photo-stack img.main{position:relative;border-radius:28px;width:100%;aspect-ratio:5/4;object-fit:cover;border:8px solid #fff}
+.photo-stack .seal{position:absolute;right:-18px;top:-26px;width:150px;height:150px;border-radius:50%;background:var(--sun);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-weight:700;color:var(--indigo);line-height:1;box-shadow:0 14px 26px -12px rgba(30,27,88,.45)}
+.seal b{display:block;font-size:2.6rem}
+.seal i{font-size:1.05rem;font-weight:600}
+.seal svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 26s linear infinite}
+.seal text{font-family:var(--sans);font-size:8.6px;font-weight:700;fill:var(--indigo)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{font-size:clamp(2.5rem,4.6vw,3.8rem);margin-bottom:1.3rem}
+.about p{color:var(--muted);margin:0 0 1.1rem;max-width:36rem}
+.about p.first::first-letter{font-family:var(--serif);float:left;font-size:4.6rem;line-height:.82;font-weight:700;color:var(--blue);padding:.35rem .5rem 0 0}
+.checks{list-style:none;padding:0;margin:1.8rem 0 2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1.4rem;font-weight:600}
+.checks li{display:flex;gap:.6rem;align-items:flex-start}
+.checks svg{flex:0 0 20px;width:20px;height:20px;fill:var(--blue);margin-top:3px}
+.about-foot{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.about-foot .wordmark{height:56px;width:auto}
+
+/* ---------- areas ---------- */
+.areas{background:var(--indigo);color:#fff;padding:6rem 0;position:relative;overflow:hidden}
+.areas h2{font-size:clamp(2.4rem,4.6vw,3.8rem);max-width:15ch}
+.areas p.intro{color:#C3D2EA;max-width:34rem;margin:1rem 0 0}
+.route{position:relative;margin-top:3.5rem;height:300px}
+.route svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route path.trail{fill:none;stroke:var(--sun);stroke-width:3;stroke-dasharray:10 12;stroke-linecap:round}
+.route path.draw{fill:none;stroke:var(--indigo);stroke-width:7;stroke-dasharray:1400;stroke-dashoffset:0;transition:stroke-dashoffset 2.4s ease}
+.route.go path.draw{stroke-dashoffset:-1400}
+.stop{position:absolute;width:0;height:0}
+.stop .pin{position:absolute;left:-13px;top:-13px;display:block;width:26px;height:26px;border-radius:50%;background:var(--sun);border:6px solid var(--indigo);box-shadow:0 0 0 3px var(--sun);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.route.go .stop .pin{transform:scale(1)}
+.route.go .stop:nth-of-type(2) .pin{transition-delay:.3s}
+.route.go .stop:nth-of-type(3) .pin{transition-delay:1s}
+.route.go .stop:nth-of-type(4) .pin{transition-delay:1.6s}
+.route.go .stop:nth-of-type(5) .pin{transition-delay:2.3s}
+.stop strong{position:absolute;top:26px;left:0;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:700;white-space:nowrap;line-height:1}
+.stop.up strong{top:auto;bottom:26px}
+.stop.start strong{transform:translateX(-20%)}
+.stop.end strong{transform:translateX(-80%)}
+.areas .glow{position:absolute;right:-120px;top:-120px;width:420px;opacity:.08}
+
+/* ---------- contact ---------- */
+.contact{padding:6.5rem 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.contact h2{font-size:clamp(2.5rem,4.6vw,3.8rem);margin-bottom:1rem}
+.contact .info p{color:var(--muted);margin:0 0 1.6rem}
+.reach{display:grid;gap:1rem;margin-bottom:2rem}
+.reach a{display:flex;align-items:center;gap:1rem;text-decoration:none;padding:1rem 1.2rem;border-radius:18px;background:var(--mist);font-weight:600;font-size:1.12rem;transition:background .2s,color .2s}
+.reach a:hover{background:var(--indigo);color:#fff}
+.reach a span.ic{width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:0 0 46px}
+.reach a svg{width:20px;height:20px;fill:var(--indigo)}
+.reach small{display:block;font-weight:500;font-size:.85rem;color:var(--muted)}
+.reach a:hover small{color:#C3D2EA}
+form.quote{background:#fff;border:2px solid var(--indigo);border-radius:28px;padding:2.2rem;box-shadow:12px 12px 0 var(--sun)}
+form.quote h3{font-size:2rem;margin-bottom:1.4rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label{font-weight:600;font-size:.92rem}
+.field input,.field textarea{font:inherit;color:var(--indigo);border:1.5px solid var(--line);border-radius:12px;padding:.8rem .95rem;background:#FAFCFF;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,116,186,.15)}
+.field textarea{min-height:130px;resize:vertical}
+.sent{display:none;margin:1rem 0 0;font-weight:600;color:var(--blue)}
+.sent.show{display:block}
+
+/* ---------- footer ---------- */
+footer{background:var(--indigo);color:#C3D2EA;padding:4.5rem 0 0;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--sun) 0 60px,var(--blue) 60px 120px)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+footer h4{font-family:var(--serif);font-size:1.5rem;color:#fff;margin:0 0 1rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+footer a{text-decoration:none;color:#E6EDF8}
+footer a:hover{color:var(--sun)}
+footer .flogo{height:80px;width:auto;margin-bottom:1rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:1.3rem 0 1.6rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.92rem}
+.foot-bottom a{color:var(--sun);font-weight:600}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1040px){
+  .menu{gap:1.1rem;font-size:.92rem}
+  .nav .btn-ink{display:none}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;padding:1rem 1.25rem 1.5rem;gap:.2rem;border-bottom:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:.7rem 0}
+  .brand span{display:none}
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding:3rem 0 4.5rem;gap:3.5rem}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .rail{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .route{height:auto;display:grid;gap:1.6rem;margin-top:2.5rem}
+  .route svg.path{display:none}
+  .stop,.stop.up{position:static;width:auto;height:auto;display:flex;align-items:center;gap:1.1rem}
+  .stop .pin{position:static;flex:0 0 26px;transform:scale(1)}
+  .stop strong,.stop.up strong,.stop.start strong,.stop.end strong{position:static;transform:none}
+  .photo-stack{margin-right:28px}
+}
+@media (max-width:640px){
+  .topbar .wrap{justify-content:center;text-align:center}
+  .rail{grid-template-columns:1fr;gap:3rem}
+  .rail.second{margin-top:3rem}
+  .checks,.row2{grid-template-columns:1fr}
+  .sticker{left:-10px;width:100px}
+  .phone-card{right:0}
+  .foot-grid{grid-template-columns:1fr}
+  form.quote{padding:1.5rem;box-shadow:8px 8px 0 var(--sun)}
+  .photo-stack .seal{width:120px;height:120px;right:-8px}
+  .seal b{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5 11.4 12 12-7 .6-11.4 5.6-12 12-.6-6.4-5-11.4-12-12 7-.6 11.4-5.6 12-12z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.6 14.6L6 12.2l1.4-1.4 3 3 6.2-6.2L18 9z"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><svg><use href="#pin"/></svg>Serving Sherwood Park, Edmonton, Fort Saskatchewan and Nisku</span>
+    <div class="contacts">
+      <a href="mailto:macjanserv@gmail.com"><svg><use href="#mail"/></svg>macjanserv@gmail.com</a>
+      <a href="tel:7804979700"><svg><use href="#phone"/></svg>780-497-9700</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="MacIntyre Janitor Service home">
+      <img src="images/logo-macintyre.png" alt="MacIntyre Janitor Service logo">
+      <span>Established<br>since 1964</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://www.macintyrejanitorservice.com/fogging-service">Fogging</a></li>
+      <li><a href="https://www.macintyrejanitorservice.com/faq">FAQ</a></li>
+      <li><a href="https://www.macintyrejanitorservice.com/instagram">Instagram</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <a class="btn btn-ink" href="tel:7804979700"><svg><use href="#phone"/></svg>780-497-9700</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="since"><img src="images/five-star-service.png" alt="5 star service">Established since 1964</div>
+      <h1>Janitor service you can trust in Sherwood Park <span class="swash">and Edmonton.</span></h1>
+      <p class="lead">A well-established commercial cleaning maintenance business with personalized service and strict attention to detail. Fully insured and bonded, with free personal estimates.</p>
+      <div class="cta-row">
+        <a class="btn btn-sun" href="#contact">Get your free cleaning quote</a>
+        <a class="btn btn-line" href="#services">Our services</a>
+      </div>
+    </div>
+
+    <div class="arch-zone">
+      <div class="arch">
+        <img src="images/floor-cleaning-crew.jpg" alt="Janitorial service cleaning floors">
+        <div class="grime" aria-hidden="true"></div>
+        <div class="squeegee" aria-hidden="true"></div>
+      </div>
+      <svg class="sparkle" style="top:-6px;right:58px;animation-delay:2.5s,3.2s" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="sparkle b" style="top:40px;right:14px;width:16px;height:16px;animation-delay:2.7s,3.6s" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="sparkle s" style="top:-30px;right:20px;width:20px;height:20px;animation-delay:2.9s,4s" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="sparkle b" style="top:12px;left:36px;width:14px;height:14px;animation-delay:3.1s,4.4s" aria-hidden="true"><use href="#spark"/></svg>
+      <img class="sticker" src="images/badge-licensed-insured-bonded.png" alt="Licensed, insured and bonded">
+      <a class="phone-card" href="tel:7804979700"><small>Call or email now</small><strong>780-497-9700</strong></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE BAND -->
+<div class="promise">
+  <div class="wrap">
+    <ul>
+      <li><svg><use href="#spark"/></svg>Fully insured and bonded</li>
+      <li><svg><use href="#spark"/></svg>References available on request</li>
+      <li><svg><use href="#spark"/></svg>Free personal estimates</li>
+      <li><svg><use href="#spark"/></svg>Weekly and daily cleaning</li>
+    </ul>
+    <a class="btn btn-ink" href="tel:7804979700"><svg><use href="#phone"/></svg>Call or email now</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Our services</h2>
+      <p>Specific cleaning duties to meet each individual client’s needs, from offices and floors to windows, homes and new construction.</p>
+    </div>
+
+    <div class="rail reveal">
+      <article class="tag" style="--r:-1.5deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-office-cleaning.png" alt="Commercial office cleaning service"></div>
+          <div><h3>Commercial Office Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/offic-cleaning">Read more</a></div>
+        </div>
+      </article>
+      <article class="tag sun" style="--r:1.2deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-floor-cleaning.png" alt="Janitor floor cleaning service"></div>
+          <div><h3>Floor Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/floor-cleaning">Read more</a></div>
+        </div>
+      </article>
+      <article class="tag" style="--r:-.8deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-maid-service.png" alt="Maid cleaning service"></div>
+          <div><h3>MacIntyre Maid</h3><a class="more" href="https://www.macintyrejanitorservice.com/macintyre-maid">Read more</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="rail second reveal">
+      <article class="tag blue" style="--r:1deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-window-cleaning.png" alt="Window cleaning service"></div>
+          <div><h3>Window Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/window-cleaning">Read more</a></div>
+        </div>
+      </article>
+      <article class="tag" style="--r:-1.4deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-disinfecting-fogging.png" alt="Disinfecting fogging"></div>
+          <div><h3>Disinfecting Fogging</h3><a class="more" href="https://www.macintyrejanitorservice.com/fogging-service">Read more</a></div>
+        </div>
+      </article>
+      <article class="tag sun" style="--r:.9deg">
+        <div class="tag-card">
+          <div class="icon-disc"><img src="images/icon-construction-cleanup.png" alt="Construction cleaning service"></div>
+          <div><h3>Construction Cleanup</h3><a class="more" href="https://www.macintyrejanitorservice.com/construction-cleanup">Read more</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="photo-stack reveal">
+      <div class="back"></div>
+      <img class="main" src="images/disinfecting-fogging.jpg" alt="Disinfecting fogging in Edmonton">
+      <div class="seal" aria-label="Since 1964">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text textLength="255" lengthAdjust="spacing"><textPath href="#circ" textLength="255">INSURED AND BONDED ✦ INSURED AND BONDED ✦</textPath></text></svg>
+        <div><i>since</i><b>1964</b></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2>Who we are</h2>
+      <p class="first">MacIntyre Janitor Service is a well-established commercial maintenance business that has been serving Edmonton, Sherwood Park and the surrounding areas since 1964. We deliver personalized service and pay strict attention to detail in every job we do.</p>
+      <p>Our highly trained and dedicated staff is available for weekly and daily cleaning services, custom-tailored to your business. To learn more about the services we provide, contact our office today.</p>
+      <ul class="checks">
+        <li><svg><use href="#check"/></svg>Personalized service</li>
+        <li><svg><use href="#check"/></svg>Strict attention to detail</li>
+        <li><svg><use href="#check"/></svg>Fully insured and bonded</li>
+        <li><svg><use href="#check"/></svg>References on request</li>
+        <li><svg><use href="#check"/></svg>Free personal estimates</li>
+        <li><svg><use href="#check"/></svg>Highly trained staff</li>
+      </ul>
+      <div class="about-foot">
+        <a class="btn btn-ink" href="#contact">Contact our office</a>
+        <img class="wordmark" src="images/logo-macintyre-wordmark.png" alt="MacIntyre Janitor Service, we are fully insured and bonded">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" aria-labelledby="areas-h">
+  <img class="glow" src="images/logo-macintyre-white.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2 id="areas-h" class="reveal">We provide services in four communities</h2>
+    <p class="intro reveal">Our crews travel across the Edmonton region for commercial, office and residential cleaning.</p>
+    <div class="route" id="route">
+      <svg class="path" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <path class="trail" d="M60 200 C 220 40, 300 60, 360 110 S 520 260, 620 200 S 820 40, 940 120"/>
+        <path class="draw" d="M60 200 C 220 40, 300 60, 360 110 S 520 260, 620 200 S 820 40, 940 120"/>
+      </svg>
+      <div class="stop start" style="left:6%;top:66.6%"><span class="pin"></span><strong>Sherwood Park</strong></div>
+      <div class="stop up" style="left:36%;top:36.6%"><span class="pin"></span><strong>Edmonton</strong></div>
+      <div class="stop" style="left:62%;top:66.6%"><span class="pin"></span><strong>Fort Saskatchewan</strong></div>
+      <div class="stop up end" style="left:94%;top:40%"><span class="pin"></span><strong>Nisku</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="info reveal">
+      <h2>Contact us</h2>
+      <p>We provide services in Sherwood Park, Edmonton, Fort Saskatchewan and Nisku. Reach us by email or phone for your free cleaning quote.</p>
+      <div class="reach">
+        <a href="tel:7804979700"><span class="ic"><svg><use href="#phone"/></svg></span><span><small>Call us</small>780-497-9700</span></a>
+        <a href="mailto:macjanserv@gmail.com"><span class="ic"><svg><use href="#mail"/></svg></span><span><small>Email us</small>macjanserv@gmail.com</span></a>
+      </div>
+      <img src="images/badge-licensed-insured-bonded.png" alt="Licensed, insured and bonded" style="width:110px">
+    </div>
+
+    <form class="quote reveal" id="quote" novalidate>
+      <h3>Request a free estimate</h3>
+      <div class="row2">
+        <div class="field"><label for="fn">First name</label><input id="fn" name="first" autocomplete="given-name" required></div>
+        <div class="field"><label for="ln">Last name</label><input id="ln" name="last" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" name="message"></textarea></div>
+      <button class="btn btn-sun" type="submit">Send</button>
+      <p class="sent" id="sent" role="status">Thanks for submitting!</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="flogo" src="images/logo-macintyre-white.png" alt="MacIntyre Janitor Service">
+        <p style="margin:0;max-width:20rem">Commercial cleaning maintenance serving Sherwood Park, Edmonton and surrounding areas since 1964.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://www.macintyrejanitorservice.com/offic-cleaning">Commercial Office Cleaning</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/floor-cleaning">Floor Cleaning</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/macintyre-maid">MacIntyre Maid</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/window-cleaning">Window Cleaning</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/fogging-service">Disinfecting Fogging</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/construction-cleanup">Construction Cleanup</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://www.macintyrejanitorservice.com/about-us">About Us</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/faq">FAQ</a></li>
+          <li><a href="https://www.macintyrejanitorservice.com/instagram">Instagram</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li><a href="tel:7804979700">780-497-9700</a></li>
+          <li><a href="mailto:macjanserv@gmail.com">macjanserv@gmail.com</a></li>
+          <li>Sherwood Park, Edmonton, Fort Saskatchewan and Nisku</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> MacIntyre Janitor Service. Fully insured and bonded.</span>
+      <span>Design by <a href="https://cleaningdigital.ca/" target="_blank" rel="noopener">Cleaning Digital</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add(e.target.id==='route'?'go':'in');io.unobserve(e.target)}})
+  },{threshold:.18}) : null;
+  document.querySelectorAll('.reveal,#route').forEach(function(el){io?io.observe(el):el.classList.add('in','go')});
+
+  var f=document.getElementById('quote');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.first.value.trim()||!f.email.checkValidity()||!f.email.value){ (f.first.value.trim()?f.email:f.first).focus(); return; }
+    var body='Name: '+f.first.value+' '+f.last.value+'\nEmail: '+f.email.value+'\n\n'+f.message.value;
+    window.location.href='mailto:macjanserv@gmail.com?subject='+encodeURIComponent('Free cleaning quote request')+'&body='+encodeURIComponent(body);
+    document.getElementById('sent').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
