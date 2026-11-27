@@ -78,19 +78,24 @@ header.site{top:env(safe-area-inset-top,0px)}
 
 .arch-zone{position:relative;justify-self:center;width:min(100%,470px)}
 .arch{position:relative;aspect-ratio:4/5;border-radius:240px 240px 26px 26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,27,88,.55);border:10px solid #fff;background:var(--indigo)}
-.arch img{width:100%;height:100%;object-fit:cover}
-.grime{position:absolute;inset:0;background:
+.arch img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.arch img.slide.next{z-index:0}
+.arch img.slide.in{z-index:2;animation:slidein 1.9s cubic-bezier(.65,.05,.3,1) forwards}
+@keyframes slidein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.grime{position:absolute;inset:0;z-index:2;background:
   radial-gradient(circle at 20% 30%,rgba(120,110,90,.55) 0 8%,transparent 9%),
   radial-gradient(circle at 70% 62%,rgba(110,100,80,.5) 0 10%,transparent 11%),
   radial-gradient(circle at 42% 80%,rgba(130,118,95,.45) 0 6%,transparent 7%),
   linear-gradient(160deg,rgba(150,140,120,.72),rgba(95,90,80,.78));
   backdrop-filter:blur(6px) grayscale(1);-webkit-backdrop-filter:blur(6px) grayscale(1);
   clip-path:inset(0 0 0 0);animation:wipe 2.1s cubic-bezier(.65,.05,.3,1) .5s forwards}
-.squeegee{position:absolute;top:-4%;bottom:-4%;left:0;width:34px;z-index:3;transform:translateX(-40px);animation:sweep 2.1s cubic-bezier(.65,.05,.3,1) .5s forwards;pointer-events:none}
+.squeegee{position:absolute;top:-4%;bottom:-4%;left:0;width:34px;z-index:3;transform:translateX(-40px);opacity:0;pointer-events:none}
+.squeegee.go{animation:sweep 2.1s cubic-bezier(.65,.05,.3,1) .5s forwards}
+.squeegee.again{animation:sweep 1.9s cubic-bezier(.65,.05,.3,1) forwards}
 .squeegee::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:10px;border-radius:6px;background:linear-gradient(90deg,#141245,var(--indigo-2));box-shadow:4px 0 14px rgba(0,0,0,.25)}
 .squeegee::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:6px;border-radius:4px;background:var(--sun)}
 @keyframes wipe{to{clip-path:inset(0 0 0 100%)}}
-@keyframes sweep{0%{transform:translateX(-40px);opacity:1}92%{opacity:1}100%{transform:translateX(min(470px,88vw));opacity:0}}
+@keyframes sweep{0%{transform:translateX(-40px);opacity:1}92%{opacity:1}100%{transform:translateX(calc(var(--aw,450px) + 10px));opacity:0}}
 .sparkle{position:absolute;width:26px;height:26px;fill:var(--indigo);opacity:0;transform:scale(.2) rotate(-30deg);animation:pop .7s ease forwards,twinkle 3.2s ease-in-out infinite}
 .sparkle.b{fill:var(--blue)}
 .sparkle.s{fill:var(--sun)}
@@ -106,7 +111,11 @@ header.site{top:env(safe-area-inset-top,0px)}
 /* ---------- yellow promise band ---------- */
 .promise{background:var(--sun);position:relative}
 .promise .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem;flex-wrap:wrap;padding:1.35rem 0}
-.promise ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:0;padding:0;font-weight:600}
+.promise ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin:0;padding:0;font-weight:600;font-size:.94rem}
+.promise .wrap{flex-wrap:nowrap}
+.promise ul{flex:1;min-width:0}
+@media (max-width:640px){.promise .wrap{flex-wrap:wrap}}
+.promise .btn{padding:.7rem 1.25rem;font-size:.95rem;white-space:nowrap}
 .promise li{display:flex;align-items:center;gap:.5rem}
 .promise li svg{width:16px;height:16px;fill:var(--indigo)}
 .promise img{height:34px;mix-blend-mode:multiply}
@@ -123,8 +132,15 @@ header.site{top:env(safe-area-inset-top,0px)}
 .tag::before{content:"";position:absolute;left:50%;top:-32px;width:3px;height:36px;background:#8E9DB4;transform:translateX(-50%);border-radius:2px}
 .tag:hover,.tag:focus-within{animation:swing 1.1s ease}
 @keyframes swing{0%{transform:rotate(var(--r,0deg))}25%{transform:rotate(5deg)}50%{transform:rotate(-3.5deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(var(--r,0deg))}}
-.tag-card{position:relative;background:#fff;border:2px solid var(--indigo);border-radius:22px 22px 34px 34px;padding:2.3rem 1.6rem 1.6rem;display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:center;min-height:180px}
+.tag-card{position:relative;background:#fff;border:2px solid var(--indigo);border-radius:22px 22px 34px 34px;padding:2.4rem 1rem 1.4rem}
 .tag-card::before{content:"";position:absolute;left:50%;top:12px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--indigo);transform:translateX(-50%)}
+.tag-photo{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--mist)}
+.tag-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.tag:hover .tag-photo img{transform:scale(1.05)}
+.tag-body{display:grid;grid-template-columns:78px 1fr;gap:1rem;align-items:center;padding:0 .5rem}
+.tag-body .icon-disc{width:78px;height:78px;margin-top:-30px;border:4px solid #fff;box-shadow:0 6px 14px -6px rgba(30,27,88,.45)}
+.tag.sun .tag-body .icon-disc{border-color:var(--sun)}
+.tag.blue .tag-body .icon-disc{border-color:var(--indigo)}
 .tag.sun .tag-card{background:var(--sun)}
 .tag.blue .tag-card{background:var(--indigo);color:#fff;border-color:var(--indigo)}
 .tag.blue .tag-card::before{border-color:var(--sun);background:var(--indigo)}
@@ -132,7 +148,7 @@ header.site{top:env(safe-area-inset-top,0px)}
 .icon-disc{width:96px;height:96px;border-radius:50%;background:var(--mist);display:grid;place-items:center;overflow:hidden}
 .icon-disc img{max-width:70%;max-height:70%}
 .tag.sun .icon-disc{background:#fff}
-.tag h3{font-size:1.75rem;margin-bottom:.45rem}
+.tag h3{font-size:1.6rem;margin:.9rem 0 .4rem}
 .tag a.more{font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
 .tag.blue a.more{border-color:var(--sun)}
 .tag a.more:hover{color:var(--blue)}
@@ -160,7 +176,7 @@ header.site{top:env(safe-area-inset-top,0px)}
 .about-foot .wordmark{height:56px;width:auto}
 
 /* ---------- areas ---------- */
-.areas{background:var(--indigo);color:#fff;padding:6rem 0;position:relative;overflow:hidden}
+.areas{background:linear-gradient(180deg,rgba(30,27,88,.96) 0%,rgba(30,27,88,.84) 45%,rgba(30,27,88,.6) 100%),url(images/areas-edmonton-skyline.jpg) center 70%/cover;color:#fff;padding:6rem 0;position:relative;overflow:hidden}
 .areas h2{font-size:clamp(2.4rem,4.6vw,3.8rem);max-width:15ch}
 .areas p.intro{color:#C3D2EA;max-width:34rem;margin:1rem 0 0}
 .route{position:relative;margin-top:3.5rem;height:300px}
@@ -179,12 +195,13 @@ header.site{top:env(safe-area-inset-top,0px)}
 .stop.up strong{top:auto;bottom:26px}
 .stop.start strong{transform:translateX(-20%)}
 .stop.end strong{transform:translateX(-80%)}
-.areas .glow{position:absolute;right:-120px;top:-120px;width:420px;opacity:.08}
+.areas .glow{position:absolute;right:-120px;top:-120px;width:420px;opacity:.07}
+.stop strong{text-shadow:0 2px 12px rgba(20,18,69,.8)}
 
 /* ---------- contact ---------- */
 .contact{padding:6.5rem 0;background:linear-gradient(180deg,#fff 0 30%,var(--mist) 30% 100%)}
 .contact-shell{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(30,27,88,.55);border:2px solid var(--indigo)}
-.contact .info{position:relative;background:var(--indigo);color:#fff;padding:3.4rem 3rem;overflow:hidden;isolation:isolate}
+.contact .info{position:relative;background:linear-gradient(160deg,rgba(30,27,88,.97) 0%,rgba(30,27,88,.9) 60%,rgba(30,27,88,.8) 100%),url(images/areas-sherwood-park-business.jpg) center/cover;color:#fff;padding:3.4rem 3rem;overflow:hidden;isolation:isolate}
 .contact .info::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:34px solid var(--blue);border-right-color:transparent;border-top-color:transparent;left:-260px;bottom:-300px;transform:rotate(-20deg);z-index:-1;opacity:.55;animation:orbit 14s linear infinite}
 .contact .info::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:14px solid var(--sun);border-left-color:transparent;border-bottom-color:transparent;right:-150px;top:-140px;z-index:-1;opacity:.35;animation:orbit 20s linear infinite reverse}
 @keyframes orbit{to{transform:rotate(340deg)}}
@@ -341,9 +358,10 @@ footer .flogo{height:80px;width:auto;margin-bottom:1rem}
 
     <div class="arch-zone">
       <div class="arch">
-        <img src="images/floor-cleaning-crew.jpg" alt="Janitorial service cleaning floors">
+        <img class="slide" src="images/hero-floor-crew.jpg" alt="Janitor cleaning a commercial lobby floor with a scrubber">
+        <img class="slide next" src="images/hero-window-crew.jpg" alt="Janitor cleaning an office window with a squeegee">
         <div class="grime" aria-hidden="true"></div>
-        <div class="squeegee" aria-hidden="true"></div>
+        <div class="squeegee go" aria-hidden="true"></div>
       </div>
       <svg class="sparkle" style="top:-6px;right:58px;animation-delay:2.5s,3.2s" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="sparkle b" style="top:40px;right:14px;width:16px;height:16px;animation-delay:2.7s,3.6s" aria-hidden="true"><use href="#spark"/></svg>
@@ -379,20 +397,23 @@ footer .flogo{height:80px;width:auto;margin-bottom:1rem}
     <div class="rail reveal">
       <article class="tag" style="--r:-1.5deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-office-cleaning.png" alt="Commercial office cleaning service"></div>
-          <div><h3>Commercial Office Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/offic-cleaning">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-office-cleaning.jpg" alt="Commercial office cleaning service" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-office-cleaning.png" alt=""></div>
+          <div><h3>Commercial Office Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/offic-cleaning">Read more</a></div></div>
         </div>
       </article>
       <article class="tag sun" style="--r:1.2deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-floor-cleaning.png" alt="Janitor floor cleaning service"></div>
-          <div><h3>Floor Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/floor-cleaning">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-floor-cleaning.jpg" alt="Janitor floor cleaning service" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-floor-cleaning.png" alt=""></div>
+          <div><h3>Floor Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/floor-cleaning">Read more</a></div></div>
         </div>
       </article>
       <article class="tag" style="--r:-.8deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-maid-service.png" alt="Maid cleaning service"></div>
-          <div><h3>MacIntyre Maid</h3><a class="more" href="https://www.macintyrejanitorservice.com/macintyre-maid">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-maid.jpg" alt="Maid cleaning service" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-maid-service.png" alt=""></div>
+          <div><h3>MacIntyre Maid</h3><a class="more" href="https://www.macintyrejanitorservice.com/macintyre-maid">Read more</a></div></div>
         </div>
       </article>
     </div>
@@ -400,20 +421,23 @@ footer .flogo{height:80px;width:auto;margin-bottom:1rem}
     <div class="rail second reveal">
       <article class="tag blue" style="--r:1deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-window-cleaning.png" alt="Window cleaning service"></div>
-          <div><h3>Window Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/window-cleaning">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-window-cleaning.jpg" alt="Window cleaning service" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-window-cleaning.png" alt=""></div>
+          <div><h3>Window Cleaning</h3><a class="more" href="https://www.macintyrejanitorservice.com/window-cleaning">Read more</a></div></div>
         </div>
       </article>
       <article class="tag" style="--r:-1.4deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-disinfecting-fogging.png" alt="Disinfecting fogging"></div>
-          <div><h3>Disinfecting Fogging</h3><a class="more" href="https://www.macintyrejanitorservice.com/fogging-service">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-fogging.jpg" alt="Disinfecting fogging" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-disinfecting-fogging.png" alt=""></div>
+          <div><h3>Disinfecting Fogging</h3><a class="more" href="https://www.macintyrejanitorservice.com/fogging-service">Read more</a></div></div>
         </div>
       </article>
       <article class="tag sun" style="--r:.9deg">
         <div class="tag-card">
-          <div class="icon-disc"><img src="images/icon-construction-cleanup.png" alt="Construction cleaning service"></div>
-          <div><h3>Construction Cleanup</h3><a class="more" href="https://www.macintyrejanitorservice.com/construction-cleanup">Read more</a></div>
+          <div class="tag-photo"><img src="images/service-construction-cleanup.jpg" alt="Construction cleaning service" loading="lazy"></div>
+          <div class="tag-body"><div class="icon-disc"><img src="images/icon-construction-cleanup.png" alt=""></div>
+          <div><h3>Construction Cleanup</h3><a class="more" href="https://www.macintyrejanitorservice.com/construction-cleanup">Read more</a></div></div>
         </div>
       </article>
     </div>
@@ -425,7 +449,7 @@ footer .flogo{height:80px;width:auto;margin-bottom:1rem}
   <div class="wrap">
     <div class="photo-stack reveal">
       <div class="back"></div>
-      <img class="main" src="images/disinfecting-fogging.jpg" alt="Disinfecting fogging in Edmonton">
+      <img class="main" src="images/about-team.jpg" alt="MacIntyre Janitor Service cleaning team">
       <div class="seal" aria-label="Since 1964">
         <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text textLength="255" lengthAdjust="spacing"><textPath href="#circ" textLength="255">INSURED AND BONDED ✦ INSURED AND BONDED ✦</textPath></text></svg>
         <div><i>since</i><b>1964</b></div>
@@ -571,6 +595,19 @@ footer .flogo{height:80px;width:auto;margin-bottom:1rem}
   },{threshold:.18}) : null;
   document.querySelectorAll('.reveal,#route').forEach(function(el){io?io.observe(el):el.classList.add('in','go')});
 
+  var arch=document.querySelector('.arch'),sq=document.querySelector('.squeegee'),sl=document.querySelectorAll('.arch .slide');
+  function setW(){arch.style.setProperty('--aw',arch.offsetWidth+'px')} setW(); window.addEventListener('resize',setW);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && sl.length>1){
+    var cur=0;
+    setInterval(function(){
+      var nx=(cur+1)%sl.length;
+      sl.forEach(function(im){im.classList.remove('in');im.style.zIndex=''});
+      sl[cur].style.zIndex=1; sl[nx].style.zIndex=2;
+      void sl[nx].offsetWidth; sl[nx].classList.add('in');
+      sq.classList.remove('go','again'); void sq.offsetWidth; sq.classList.add('again');
+      cur=nx;
+    },7000);
+  }
   var f=document.getElementById('quote');
   f.addEventListener('submit',function(e){
     e.preventDefault();
